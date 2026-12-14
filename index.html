@@ -1,0 +1,641 @@
+
+  <head<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B's Integrated Value Venture | BioLivestock, Treats &amp; Digital Solutions</title>
+  <style>
+    :root {
+      --bg-cream: #faf6ef;
+      --bg-card: #ffffff;
+      --bg-warm: #f2eadc;
+      --forest: #1f4e3d;
+      --forest-dark: #15362a;
+      --terracotta: #b85d3b;
+      --terracotta-dark: #94462a;
+      --amber: #d48c2a;
+      --text-main: #1e2421;
+      --text-muted: #525d57;
+      --border: #dfd5c5;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(21, 54, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 239, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--forest-dark);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-size: 0.78rem;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--bg-warm);
+      color: var(--forest);
+    }
+
+    .nav-cta {
+      background: var(--forest) !important;
+      color: #ffffff !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--forest-dark) !important;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 65%, #2a6650 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 2.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212, 140, 42, 0.22);
+      border: 1px solid rgba(255, 224, 178, 0.45);
+      color: #ffe6bd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+      max-width: 780px;
+    }
+
+    .hero p {
+      color: #e6efe9;
+      font-size: 1.02rem;
+      max-width: 720px;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #191919;
+    }
+
+    .btn-primary:hover {
+      background: #e19935;
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .btn-terracotta:hover {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      color: var(--forest-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 700px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--forest);
+      color: #ffffff;
+      border-color: var(--forest);
+    }
+
+    .panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .card h3 {
+      color: var(--forest-dark);
+      font-size: 1.08rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Planner & Order Builder */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .box h3 {
+      color: var(--forest-dark);
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    .field {
+      margin-bottom: 0.9rem;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+      color: var(--text-main);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid #c9beac;
+      background: #fffdf9;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .result-box {
+      background: var(--bg-warm);
+      border-left: 4px solid var(--forest);
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    /* Contact Strip */
+    .contact-strip {
+      background: var(--forest-dark);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .contact-strip h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-strip p {
+      color: #d9e6df;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-name">B's Integrated Value Venture</span>
+        <span class="brand-tag">BioLivestock · Culinary Treats · Digital Design, Zero-Coding &amp; Mentorship</span>
+      </a>
+      <nav>
+        <a href="#pillars">Pillars</a>
+        <a href="#planner">BioLivestock Planner</a>
+        <a href="#order">Order &amp; Inquiry</a>
+        <a href="https://wa.me/2349043644675" target="_blank" rel="noopener noreferrer" class="nav-cta">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Practical Agriculture · Artisanal Food · Digital Design, Zero-Coding &amp; Mentorship</span>
+      <h1>Practical Value Built for Real Everyday Needs</h1>
+      <p>
+        Led by Balogun Mariam Tinuade (B.Agric First Class Honours, Animal Science), B's Integrated Value Venture
+        unites <strong>BioLivestock</strong> training and field practice, homemade treats and traditional beverages,
+        and <strong>Digital design, zero coding and mentorship</strong>.
+      </p>
+      <div class="btn-row">
+        <a href="#order" class="btn btn-primary">Place Order or Inquiry</a>
+        <a href="https://wa.me/2349043644675?text=Hello%20B%27s%20Integrated%20Value%20Venture%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" class="btn btn-terracotta">Chat on WhatsApp (09043644675)</a>
+        <a href="tel:+2349043644675" class="btn btn-outline">Call 09043644675</a>
+        <a href="mailto:balmartin08@gmail.com" class="btn btn-outline">Email balmartin08@gmail.com</a>
+      </div>
+    </section>
+
+    <section id="pillars">
+      <div class="section-header">
+        <h2>Core Venture Pillars</h2>
+        <p>Explore what we offer across livestock practice, freshly made treats, and digital design, zero-coding, and mentorship.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="biolivestock">1. BioLivestock</button>
+        <button class="tab-btn" type="button" data-tab="culinary">2. Culinary &amp; Treats</button>
+        <button class="tab-btn" type="button" data-tab="digital">3. Digital Design, Zero-Coding &amp; Mentorship</button>
+      </div>
+
+      <div id="biolivestock" class="panel active">
+        <h3>BioLivestock — Practical Livestock &amp; Breeding</h3>
+        <p>Hands-on animal science training, selective breeding guidance, biosecurity routines, and structured farm record-keeping.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>BioLivestock Field Training</h3>
+            <p>Practical brooding, flock management, biosecurity habits, and daily performance tracking for beginners and farmers.</p>
+          </div>
+          <div class="card">
+            <h3>Selective Breeding &amp; Records</h3>
+            <p>Guidance on trait selection, growth monitoring, feed tracking, and clean record sheets to support healthy livestock decisions.</p>
+          </div>
+          <div class="card">
+            <h3>Pre-Order &amp; Low-Waste Supply</h3>
+            <p>Organized pre-order coordination and practical planning designed around real farm workflows.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="culinary" class="panel">
+        <h3>Culinary &amp; Artisanal Treats</h3>
+        <p>Freshly prepared snacks, baked goods, and traditional drinks made with care for personal enjoyment, gifting, and events.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Cakes, Cupcakes &amp; Biscuits</h3>
+            <p>Homemade cakes, cupcakes, and biscuits crafted in small batches for birthdays, small gatherings, and custom requests.</p>
+          </div>
+          <div class="card">
+            <h3>Puff-Puff, Snacks &amp; Chips</h3>
+            <p>Golden puff-puff, savory snack packs, and plantain chips prepared fresh to order.</p>
+          </div>
+          <div class="card">
+            <h3>Zobo, Pap (Ogi), Kunu &amp; Candy</h3>
+            <p>Refreshing zobo, smooth pap (ogi), kunu, and coconut candy made for everyday households and event packs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="digital" class="panel">
+        <h3>Digital Design, Zero-Coding &amp; Mentorship</h3>
+        <p>Visual design, no-code digital setups and structured data sheets, and practical mentorship for students and young builders.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Digital Design</h3>
+            <p>Clean flyers, event graphics, social media visuals, and brand presentation layouts tailored to your message.</p>
+          </div>
+          <div class="card">
+            <h3>Zero-Coding Solutions</h3>
+            <p>No-code web pages, interactive prototypes, and organized spreadsheet/data tracking systems built without complex coding.</p>
+          </div>
+          <div class="card">
+            <h3>Mentorship &amp; Academic Guidance</h3>
+            <p>Support in Mathematics, Biology, and Agriculture, critical thinking workshops, and youth project/application guidance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner">
+      <div class="section-header">
+        <h2>BioLivestock Quick Planner</h2>
+        <p>Estimate basic floor space and rough weekly feed reference for a BioLivestock broiler or poultry batch.</p>
+      </div>
+
+      <div class="planner-grid">
+        <div class="box">
+          <h3>BioLivestock Batch Estimator</h3>
+          <div class="field">
+            <label for="birdCount">Number of Birds</label>
+            <input type="number" id="birdCount" value="100" min="1" max="10000" />
+          </div>
+          <div class="field">
+            <label for="stage">Production Stage</label>
+            <select id="stage">
+              <option value="brooding">Brooding (Weeks 1–2)</option>
+              <option value="grower" selected>Grower (Weeks 3–5)</option>
+              <option value="finisher">Finisher (Weeks 6–7+)</option>
+            </select>
+          </div>
+          <div class="result-box" id="bioResult"></div>
+        </div>
+
+        <div class="box">
+          <h3>What BioLivestock Covers</h3>
+          <p style="color: var(--text-muted); margin-bottom: 0.75rem;">
+            Numbers in the estimator are general planning guides—always adjust to your local weather, bird strain, feeder/drinker design, and veterinary advice.
+          </p>
+          <ul style="padding-left: 1.2rem; color: var(--text-main); font-size: 0.93rem;">
+            <li><strong>Space &amp; Ventilation:</strong> Avoid overcrowding so litter stays manageable and airflow remains steady.</li>
+            <li><strong>Biosecurity:</strong> Clean footbaths, controlled entry, and regular equipment cleaning protect flock health.</li>
+            <li><strong>Record Keeping:</strong> Log mortality, feed intake, and body weight consistently every week.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="box" style="margin-bottom: 2.5rem;">
+      <div class="section-header" style="margin-bottom: 1rem;">
+        <h2>Order &amp; Inquiry Builder</h2>
+        <p>Fill in your details and choose a service to prepare a message for WhatsApp or Email.</p>
+      </div>
+
+      <form id="inquiryForm">
+        <div class="planner-grid" style="margin-bottom: 0.5rem;">
+          <div>
+            <div class="field">
+              <label for="clientName">Your Name</label>
+              <input type="text" id="clientName" placeholder="Enter your full name" required />
+            </div>
+            <div class="field">
+              <label for="clientPhone">Phone / WhatsApp Number</label>
+              <input type="tel" id="clientPhone" placeholder="e.g. 080..." required />
+            </div>
+            <div class="field">
+              <label for="clientEmail">Your Email Address</label>
+              <input type="email" id="clientEmail" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div>
+            <div class="field">
+              <label for="serviceCategory">Select Pillar / Service</label>
+              <select id="serviceCategory">
+                <option value="BioLivestock (Training / Breeding / Guidance)">BioLivestock (Training / Breeding / Guidance)</option>
+                <option value="Culinary & Treats (Cakes, Puff-Puff, Zobo, Pap, Snacks)">Culinary &amp; Treats (Cakes, Puff-Puff, Zobo, Pap, Snacks)</option>
+                <option value="Digital Design (Flyers, Graphics & Brand Visuals)">Digital Design (Flyers, Graphics &amp; Brand Visuals)</option>
+                <option value="Zero-Coding (No-Code Pages, Prototypes & Trackers)">Zero-Coding (No-Code Pages, Prototypes &amp; Trackers)</option>
+                <option value="Mentorship (Academics, Workshops & Youth Guidance)">Mentorship (Academics, Workshops &amp; Youth Guidance)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="orderNotes">Order / Inquiry Details</label>
+              <textarea id="orderNotes" rows="4" placeholder="Share quantities, preferred dates, design/zero-code needs, or mentorship goals..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="sendWhatsAppBtn" class="btn btn-terracotta">Send via WhatsApp (09043644675)</button>
+          <button type="button" id="sendEmailBtn" class="btn btn-primary">Send via Email (balmartin08@gmail.com)</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="contact-strip">
+      <div>
+        <h3>Direct Contact — B's Integrated Value Venture</h3>
+        <p>Call or WhatsApp: <strong>09043644675</strong> &nbsp;|&nbsp; Email: <strong>balmartin08@gmail.com</strong></p>
+      </div>
+      <div class="btn-row">
+        <a href="tel:+2349043644675" class="btn btn-primary">Call 09043644675</a>
+        <a href="https://wa.me/2349043644675" target="_blank" rel="noopener noreferrer" class="btn btn-terracotta">WhatsApp</a>
+        <a href="mailto:balmartin08@gmail.com" class="btn btn-outline">Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    B's Integrated Value Venture · BioLivestock · Culinary Treats · Digital Design, Zero-Coding &amp; Mentorship · 09043644675 · balmartin08@gmail.com
+  </footer>
+
+  <script>
+    // Tabs
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.dataset.tab);
+        if (target) target.classList.add("active");
+      });
+    });
+
+    // BioLivestock Estimator
+    const birdInput = document.getElementById("birdCount");
+    const stageSelect = document.getElementById("stage");
+    const bioResult = document.getElementById("bioResult");
+
+    function updateBioEstimator() {
+      const birds = Math.max(1, parseInt(birdInput.value || "0", 10));
+      const stage = stageSelect.value;
+
+      let sqFtPerBird = 0.75;
+      let weeklyFeedKgPerBird = 0.35;
+      let stageLabel = "Grower (Weeks 3–5)";
+
+      if (stage === "brooding") {
+        sqFtPerBird = 0.4;
+        weeklyFeedKgPerBird = 0.18;
+        stageLabel = "Brooding (Weeks 1–2)";
+      } else if (stage === "finisher") {
+        sqFtPerBird = 1.0;
+        weeklyFeedKgPerBird = 0.65;
+        stageLabel = "Finisher (Weeks 6–7+)";
+      }
+
+      const totalArea = (birds * sqFtPerBird).toFixed(1);
+      const weeklyFeed = (birds * weeklyFeedKgPerBird).toFixed(1);
+
+      bioResult.innerHTML =
+        "<strong>" + stageLabel + "</strong> for <strong>" + birds + "</strong> birds:<br>" +
+        "• Estimated floor space guide: <strong>" + totalArea + " sq. ft</strong> (~" + sqFtPerBird + " sq. ft/bird)<br>" +
+        "• Estimated weekly feed guide: <strong>" + weeklyFeed + " kg/week</strong> (~" + weeklyFeedKgPerBird + " kg/bird/week)";
+    }
+
+    birdInput.addEventListener("input", updateBioEstimator);
+    stageSelect.addEventListener("change", updateBioEstimator);
+    updateBioEstimator();
+
+    // Order & Inquiry Actions
+    function buildSummary() {
+      const name = document.getElementById("clientName").value.trim() || "Not provided";
+      const phone = document.getElementById("clientPhone").value.trim() || "Not provided
+
+</html>
